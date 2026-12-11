@@ -62,7 +62,7 @@ src/
 
 ## 📫 Deployment
 
-This project is deployed to **Cloudflare Workers** through the [OpenNext adapter](https://opennext.js.org/cloudflare). Run `npm run preview` to test in the Workers runtime locally and `npm run deploy` to publish.
+This project is deployed to **Cloudflare Workers** through the [OpenNext adapter](https://opennext.js.org/cloudflare). Every push to `main` is built and deployed automatically by Cloudflare Workers Builds (`npx opennextjs-cloudflare build`, then `npx opennextjs-cloudflare deploy`). Run `npm run preview` to test in the Workers runtime locally, or `npm run deploy` to publish manually.
 
 ## 🛡 License
 
