@@ -62,7 +62,7 @@ src/
 
 ## 📫 Deployment
 
-This project aims to be deployed on **AWS Route 53 / AWS Amplify**, decoupling from traditional Vercel deployments, maintaining direct control over DNS and infrastructure.
+This project is deployed to **Cloudflare Workers** through the [OpenNext adapter](https://opennext.js.org/cloudflare). Run `npm run preview` to test in the Workers runtime locally and `npm run deploy` to publish.
 
 ## 🛡 License
 
