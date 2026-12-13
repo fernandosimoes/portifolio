@@ -1,6 +1,6 @@
 # Developer Portfolio — Claude Code Guidelines
 
-Last updated: 2026-03-30 | Constitution: v1.0.0
+Last updated: 2026-12-13 | Constitution: v1.0.0
 
 > This file is the authoritative runtime guide for Claude Code on this project.
 > It mirrors `.specify/memory/constitution.md`. When both conflict, the constitution wins.
@@ -18,6 +18,7 @@ Last updated: 2026-03-30 | Constitution: v1.0.0
 | Animation | Framer Motion 12 |
 | Data | `src/data/resume.ts` — single source of truth |
 | Runtime | Node.js 20, React 19 |
+| Hosting | Cloudflare Workers via `@opennextjs/cloudflare` — deploys on push to `main` (Workers Builds) |
 
 ## Project Structure
 
@@ -125,6 +126,7 @@ Every commit or PR touching UI MUST pass all of these:
 
 ## Recent Changes
 
+- `002-cpu-on-workers`: Plan to serve the prerendered home page from OpenNext's static assets incremental cache, move icons/robots.txt to `public/`, add a prerendered `security.txt` from `resume.ts`, and add Cloudflare edge rules (www → apex redirect, WAF block for scanner paths).
 - `001-ai-chat-mode`: Added AI Chat as a terminal command (`/chat`) — Vercel AI SDK + Gemini 2.5 Flash, Generative UI components (ProjectCard, CareerTimeline, SkillTags, ContactCard), `convertToModelMessages`, `zod`. Removed `@google/genai` and mode toggle.
 
 <!-- MANUAL ADDITIONS START -->

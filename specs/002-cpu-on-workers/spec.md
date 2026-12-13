@@ -2,7 +2,7 @@
 
 **Feature Branch**: `002-cpu-on-workers`
 **Created**: 2026-12-13
-**Status**: Investigation, not started
+**Status**: Planned (see plan.md)
 **Input**: User description: "Include a spec in the portfolio project and open the PR, to check this
 later: we need a sweep to understand how to improve CPU use."
 
