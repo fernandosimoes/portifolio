@@ -1,0 +1,15 @@
+# Dependabot: só correções de segurança, todas numa PR por rodada.
+# Os alertas continuam chegando um a um (Security → Dependabot); o que se
+# agrupa é a correção, para não abrir uma PR e uma execução por pacote.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # 0 desliga as atualizações de versão; as de segurança não são afetadas.
+    open-pull-requests-limit: 0
+    groups:
+      seguranca:
+        applies-to: security-updates
+        patterns: ["*"]
