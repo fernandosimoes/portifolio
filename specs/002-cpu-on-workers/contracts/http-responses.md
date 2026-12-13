@@ -6,7 +6,7 @@ What each public URL must return once the feature ships. `quickstart.md` checks 
 |---|---|---|---|
 | `GET https://devsimoes.com/` | 200 `text/html` | `x-nextjs-cache: HIT` | `x-nextjs-cache: MISS` |
 | `GET https://www.devsimoes.com/about?x=1` | 301 | `Location: https://devsimoes.com/about?x=1` | `x-opennext` |
-| `GET http://www.devsimoes.com/` | 301 | `Location: https://devsimoes.com/` (one hop) | `x-opennext` |
+| `GET http://www.devsimoes.com/` | 301 → 301 | `Location: https://www.devsimoes.com/` (Always Use HTTPS), then `Location: https://devsimoes.com/` | `x-opennext` on either hop |
 | `GET http://devsimoes.com/` | 301 | `Location: https://devsimoes.com/` (Always Use HTTPS) | `x-opennext` |
 | `GET /favicon.ico` | 200 `image/x-icon` or `image/vnd.microsoft.icon` | — | `x-opennext` |
 | `GET /robots.txt` | 200 `text/plain` | — | `x-opennext` |

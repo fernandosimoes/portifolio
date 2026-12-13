@@ -20,6 +20,10 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  icons: {
+    icon: [{ url: "/icon.png", sizes: "640x640", type: "image/png" }],
+    apple: [{ url: "/apple-icon.png", sizes: "640x640", type: "image/png" }],
+  },
 };
 
 export default function RootLayout({

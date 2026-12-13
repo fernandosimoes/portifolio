@@ -48,7 +48,7 @@ filled at deploy time matches it exactly, costs nothing, and needs no new bindin
 | `/favicon.png` | static assets (`public/`) | 200, no Worker |
 | `/apple-icon.png` | Worker (`src/app/apple-icon.png` metadata route) | 200, `x-nextjs-cache: MISS` |
 | `/favicon.ico` | Worker | 404, renders the not-found page |
-| `/robots.txt` | Worker | 200 `text/plain`, `X-Opennext: 1` (no file in the repo; likely Cloudflare managed robots.txt merging with the Worker's 404 — verify in AI Crawl Control) |
+| `/robots.txt` | Worker | 200 `text/plain`, `X-Opennext: 1`. Confirmed 2026-12-13: Cloudflare's managed robots.txt (content signals) is on and merges with whatever the origin serves; with `public/robots.txt` that origin fetch is a static asset, so no setting change is needed |
 | `/.well-known/security.txt` | Worker | 404 |
 
 **Decisions**:
@@ -72,6 +72,11 @@ route (works, but goes through the Worker for a file with no dynamic content).
 string. Redirect Rules run in the request phase, before the Worker. Keep `www.devsimoes.com` as a
 Worker custom domain in `wrangler.jsonc` so its proxied DNS record and certificate stay managed;
 the rule answers before the Worker is reached.
+
+**Applied 2026-12-13**: rule "www to apex", expression `(http.host eq "www.devsimoes.com")`, dynamic
+target `concat("https://devsimoes.com", http.request.uri.path)`, 301, query string preserved. The
+wildcard form `*://www.devsimoes.com/*` is rejected by the dashboard. `http://www` takes two edge hops
+(Always Use HTTPS first, then this rule); neither reaches the Worker.
 
 **Alternatives considered**: redirect inside the Worker (still one invocation per `www` request);
 remove the `www` custom domain (then a separate proxied DNS record and certificate must be kept by hand).
